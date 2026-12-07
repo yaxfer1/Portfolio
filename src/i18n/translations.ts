@@ -29,7 +29,7 @@ export const translations: Record<Lang, Record<string, string>> = {
         "download.cv.full": "CV Completo",
         "download.cv.fullDesc": "Diseño visual con foto",
         "download.cv.compact": "CV 1 Página (ATS)",
-        "download.cv.compactDesc": "Compacto, ideal internacional",
+        "download.cv.compactDesc": "Compacto",
     },
     en: {
         "header.name": "Javier Fernández Bellot",
@@ -51,6 +51,6 @@ export const translations: Record<Lang, Record<string, string>> = {
         "download.cv.full": "Full CV",
         "download.cv.fullDesc": "Visual layout with photo",
         "download.cv.compact": "1-Page CV (ATS)",
-        "download.cv.compactDesc": "Compact, international format",
+        "download.cv.compactDesc": "Compact",
     },
 };
