@@ -43,11 +43,11 @@
   align(left)[
     #text(size: 26pt, weight: "bold", tracking: 0.5pt, font: "Outfit")[Javier Fernández Bellot] \
     #v(3pt)
-    #text(fill: text-muted, size: 11pt)[Valencia, España • 25 años]
+    #text(fill: text-muted, size: 11pt)[Valencia, España • 26 años]
   ],
   align(right + horizon)[
-    #link("https://www.linkedin.com/in/javier-fern%C3%A1ndez-bellot-455269291/")[LinkedIn] \\\ 
-    #link("https://github.com/yaxfer1")[GitHub] \\\ 
+    #link("https://www.linkedin.com/in/javier-fern%C3%A1ndez-bellot-455269291/")[LinkedIn] \
+    #link("https://github.com/yaxfer1")[GitHub] \
     #link("mailto:javierfernandezbellot@gmail.com")[Email]
   ],
   align(right + horizon)[
@@ -71,7 +71,7 @@ Soy ingeniero informático y graduado en ADE. Actualmente trabajo como desarroll
 
 
 #set text(size: 10pt, fill: rgb("#334155"))
-Me apasionan los proyectos de impacto, la exploración espacial y la automatización. Integro la IA en mi día a día para trabajar de forma inteligente, pero sigo estudiando y mejorando mi programación activamente, ya que no creo que estemos cerca del momento en que nos pueda sustituir. Mi objetivo es rodearme de gente brillante para resolver problemas difíciles, y estoy totalmente abierto a trasladarme a cualquier lugar de Europa o Estados Unidos (ya he vivido y trabajado en Bélgica y Lituania) para unirme a un proyecto que importe.
+Me apasionan los proyectos de impacto, la exploración espacial y la automatización. Integro la IA en mi día a día para trabajar más rápido, pero sigo profundizando activamente en fundamentos y arquitectura de software para resolver problemas que requieren criterio técnico real. Mi objetivo es rodearme de gente brillante para resolver problemas difíciles, y estoy totalmente abierto a trasladarme a cualquier lugar de Europa o Estados Unidos (ya he vivido y trabajado en Bélgica y Lituania) para unirme a un proyecto que importe.
 
 
 = Experiencia Profesional
@@ -82,7 +82,7 @@ Me apasionan los proyectos de impacto, la exploración espacial y la automatizac
   [
     
     == Desarrollador Full-Stack
-    *Zigor* — #text(fill: text-muted, size: 9pt)[Valencia, España]
+    *Nextpower (antes Zigor)* — #text(fill: text-muted, size: 9pt)[Valencia, España]
   
   ],
   align(right)[
@@ -94,7 +94,7 @@ Me apasionan los proyectos de impacto, la exploración espacial y la automatizac
 Desarrollo de software para el sector de energías renovables: interfaces HMI para inversores solares de alta potencia sobre plataformas embebidas Linux (SoM), y aplicaciones web internas para la digitalización de procesos de la compañía. Trabajo con Python, Vue, Astro, Flask, SQL, Docker y protocolos industriales (Modbus, CAN, SCADA).
 #list(
   [Diseñé y desarrollé desde cero una aplicación web interna (Astro + PostgreSQL + Vue) para gestión de inventario y planificación del laboratorio que mejoró significativamente la productividad del equipo],
-  [Desarrollé APIs REST con Flask bajo requisitos de empresas externas con extensas listas de especificaciones de comportamiento],
+  [Desarrollé APIs REST con Flask cumpliendo especificaciones técnicas estrictas de clientes externos],
   [Diseñé un pipeline automatizado de internacionalización (i18n) para gestionar traducciones de forma transparente],
   [Gestioné el ciclo de vida completo: desde requisitos hasta despliegue con Docker en servidores y SoMs propios]
 )
@@ -115,7 +115,7 @@ Desarrollo de software para el sector de energías renovables: interfaces HMI pa
 )
 #v(4pt)
 #set text(size: 10pt, fill: rgb("#334155"))
-Asesoramiento a empresas para la obtención de financiación pública y privada en proyectos de I+D+i. Redacción completa de memorias técnicas para proyectos de innovación de diversos sectores. Dejé esta empresa para volver a roles más enfocados en desarrollo e ingeniería de software.
+Asesoramiento a empresas para la obtención de financiación pública y privada en proyectos de I+D+i. Redacción completa de memorias técnicas para proyectos de innovación de diversos sectores.
 
 
 
@@ -218,13 +218,13 @@ TFG: Aplicación full-stack (React + Python + SQL) para generación y edición d
 *Frontend:* Vue • React • Astro • Tailwind CSS
 
 
-*Backend & Infraestructura:* Flask • REST APIs • PostgreSQL • SQLite • Docker • Linux • Git • CI/CD
+*Backend & Infraestructura:* Flask • REST APIs • PostgreSQL • Supabase • SQLite • Docker • Linux • Git • CI/CD
 
 
-*Protocolos & Embebidos:* Modbus • CAN • SCADA • Sistemas embebidos Linux (SoM)
+*Protocolos & Embebidos:* Modbus • CAN • SCADA • Embedded Linux (SoM)
 
 
-*IA & Datos:* LangChain • RAG • NLP • LLMs / Prompt Engineering
+*IA & Datos:* MCP • LangChain • RAG • NLP • LLMs / Prompt Engineering
 
 
 *Habilidades Transversales:* Liderazgo • Autonomía • Resolución de problemas • Comunicación • Trabajo en equipo • Scrum / Agile
@@ -238,17 +238,17 @@ TFG: Aplicación full-stack (React + Python + SQL) para generación y edición d
   columns: (1fr, auto),
   [
     
-    == GPT News Editor
-    #text(size: 9pt, fill: text-muted)[React · Python · SQL · LangChain · GPT / OpenAI]
+    == Pomolevel #text(fill: primary)[#link("https://www.pomolevel.com")[↗]]
+    #text(size: 9pt, fill: text-muted)[Astro · React · TypeScript · Tailwind CSS · Supabase · MCP · PWA]
   
   ],
   align(right)[
-    #text(fill: text-muted, weight: "bold", size: 9pt)[2024]
+    #text(fill: text-muted, weight: "bold", size: 9pt)[2026]
   ]
 )
 #v(4pt)
 #set text(size: 10pt, fill: rgb("#334155"))
-Aplicación full-stack desarrollada como TFG: un editor de noticias potenciado por GPT con arquitectura RAG y agentes LangChain. El usuario puede generar, editar y refinar artículos con un flujo Human-in-the-Loop. Mi primera experiencia real con desarrollo end-to-end, mucho más allá de los ejercicios académicos.
+Temporizador Pomodoro minimalista y gamificado desplegado en producción como PWA offline-first con sincronización en la nube (Supabase + Google OAuth) y gestión de tareas. Incluye un servidor MCP remoto con autenticación OAuth y seguridad RLS para que asistentes de IA (Claude, Cursor) puedan leer y organizar tareas de forma segura.
 
 
 
@@ -256,7 +256,7 @@ Aplicación full-stack desarrollada como TFG: un editor de noticias potenciado p
   columns: (1fr, auto),
   [
     
-    == Portfolio Web #text(fill: primary)[#link("https://github.com/yaxfer1/portfolio")[↗]]
+    == Portfolio Web #text(fill: primary)[#link("https://github.com/yaxfer1/Portfolio")[↗]]
     #text(size: 9pt, fill: text-muted)[Astro · TypeScript · Tailwind CSS · Typst]
   
   ],
@@ -274,17 +274,17 @@ Mi web personal y CV en vivo, construida con Astro y con exportación automátic
   columns: (1fr, auto),
   [
     
-    == Zigor Internal Tools
-    #text(size: 9pt, fill: text-muted)[Astro · Vue · PostgreSQL · Python · Docker · Modbus]
+    == GPT News Editor
+    #text(size: 9pt, fill: text-muted)[React · Python · SQL · LangChain · GPT / OpenAI]
   
   ],
   align(right)[
-    #text(fill: text-muted, weight: "bold", size: 9pt)[2025]
+    #text(fill: text-muted, weight: "bold", size: 9pt)[2024]
   ]
 )
 #v(4pt)
 #set text(size: 10pt, fill: rgb("#334155"))
-Aplicación web interna que diseñé y desarrollé por iniciativa propia para organizar el inventario del laboratorio y la planificación del equipo. Aprendí Astro y PostgreSQL desde cero, integré componentes Vue, gestión de usuarios, conexión Modbus y despliegue completo con Docker en servidores propios. Tuvo un impacto real y directo en la productividad de mis compañeros.
+Aplicación full-stack desarrollada como TFG: un editor de noticias potenciado por GPT con arquitectura RAG y agentes LangChain. El usuario puede generar, editar y refinar artículos con un flujo Human-in-the-Loop.
 
 
 = Voluntariado y Actividades
@@ -317,7 +317,7 @@ Inteligencia Artificial y LLMs • Exploración Espacial • Automatización de 
 #grid(
   columns: (1fr, 1fr, 1fr),
   [ *Español*: Nativo ],
-  [ *Inglés*: C1 — Avanzado _(C1)_ ],
+  [ *Inglés*: C1 — Avanzado ],
   [ *Valenciano / Catalán*: Nativo ]
 )
 

@@ -108,7 +108,7 @@ const activeSections: NavSection[] = [
 
 <Layout>
 	<header
-		class="fixed top-0 left-0 w-full z-20 backdrop-blur-md dark:bg-black/30 border-b border-border/50 px-6 py-4 flex justify-between items-center"
+		class="fixed top-0 left-0 w-full z-20 bg-background/80 backdrop-blur-md dark:bg-black/40 border-b border-border/50 px-6 py-3 flex justify-between items-center"
 	>
 		<div class="flex items-center gap-3">
 			<svg
@@ -198,8 +198,13 @@ const activeSections: NavSection[] = [
 			<div class="w-px h-5 bg-border/50 mx-1 hidden sm:block"></div>
 			<button
 				id="pdf-download"
-				class="group no-print px-4 py-2 rounded-xl border border-border hover:border-foreground/30 hover:bg-muted/30 active:scale-95 transition-all cursor-pointer text-sm font-semibold tracking-wide flex items-center gap-2"
+				type="button"
+				class="group no-print px-4 py-2 rounded-xl border border-border hover:border-foreground/30 hover:bg-muted/30 active:scale-95 transition-all cursor-pointer text-sm font-semibold tracking-wide flex items-center gap-2 text-foreground"
 				aria-label="Download PDF"
+				aria-haspopup="menu"
+				aria-expanded="false"
+				commandfor="cv-download-menu"
+				command="toggle-popover"
 			>
 				<svg
 					xmlns="http://www.w3.org/2000/svg"
@@ -211,7 +216,8 @@ const activeSections: NavSection[] = [
 					stroke-width="2"
 					stroke-linecap="round"
 					stroke-linejoin="round"
-					class="transition-transform group-hover:translate-y-0.5 text-muted-foreground group-hover:text-foreground"
+					class="transition-transform group-hover:translate-y-0.5 text-muted-foreground group-hover:text-foreground shrink-0"
+					aria-hidden="true"
 					><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"
 					></path><polyline points="7 10 12 15 17 10"></polyline><line
 						x1="12"
@@ -219,8 +225,46 @@ const activeSections: NavSection[] = [
 						y1="15"
 						y2="3"></line></svg
 				>
-				<span data-i18n="download.cv">Descargar CV</span>
+				<span data-i18n="download.cv" class="whitespace-nowrap">Descargar CV</span>
+				<svg
+					xmlns="http://www.w3.org/2000/svg"
+					width="14"
+					height="14"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					class="cv-chevron transition-transform duration-150 text-muted-foreground shrink-0"
+					aria-hidden="true"
+					><polyline points="6 9 12 15 18 9"></polyline></svg
+				>
 			</button>
+			<div id="cv-download-menu" popover="auto" class="no-print">
+				<div
+					focusgroup="menu nomemory"
+					aria-labelledby="pdf-download"
+					class="min-w-[230px] p-1.5 rounded-xl bg-card text-foreground border border-border shadow-xl flex flex-col gap-1"
+				>
+					<button
+						type="button"
+						data-cv-variant="full"
+						class="w-full text-left px-3 py-2 rounded-lg hover:bg-muted/70 focus-visible:outline-2 focus-visible:outline-accent transition-colors cursor-pointer flex flex-col gap-0.5"
+					>
+						<span class="text-sm font-semibold text-foreground" data-i18n="download.cv.full">CV Completo</span>
+						<span class="text-xs text-muted-foreground" data-i18n="download.cv.fullDesc">Diseño visual con foto</span>
+					</button>
+					<button
+						type="button"
+						data-cv-variant="compact"
+						class="w-full text-left px-3 py-2 rounded-lg hover:bg-muted/70 focus-visible:outline-2 focus-visible:outline-accent transition-colors cursor-pointer flex flex-col gap-0.5"
+					>
+						<span class="text-sm font-semibold text-foreground" data-i18n="download.cv.compact">CV 1 Página (ATS)</span>
+						<span class="text-xs text-muted-foreground" data-i18n="download.cv.compactDesc">Compacto, ideal internacional</span>
+					</button>
+				</div>
+			</div>
 		</div>
 	</header>
 
@@ -527,7 +571,7 @@ const activeSections: NavSection[] = [
 
 				// Apply calculated width directly to the span container so the button holds its size natively.
 				pdfSpan.style.display = "inline-block";
-				pdfSpan.style.width = `${Math.ceil(maxTextWidth)}px`;
+				pdfSpan.style.width = `${Math.ceil(maxTextWidth) + 12}px`;
 				pdfSpan.style.textAlign = "left";
 			});
 		}
@@ -564,17 +608,137 @@ const activeSections: NavSection[] = [
 		// Call Pretext logic:
 		stabilizeButtonWidth();
 
-		// --- PDF download ---
-		const pdfBtn = document.getElementById("pdf-download");
-		pdfBtn?.addEventListener("click", () => {
-			const pdfUrl = `/cv-${currentLang}.pdf`;
-			const link = document.createElement("a");
-			link.href = pdfUrl;
-			link.download = `CV_Javier_Fernandez_${currentLang.toUpperCase()}.pdf`;
-			document.body.appendChild(link);
-			link.click();
-			document.body.removeChild(link);
-		});
+		// --- PDF download dropdown menu (Popover + Focusgroup + fallbacks) ---
+		const pdfBtn = document.getElementById("pdf-download") as HTMLButtonElement | null;
+		const pdfMenu = document.getElementById("cv-download-menu") as HTMLElement | null;
+		const pdfMenuGroup = pdfMenu?.querySelector<HTMLElement>('[focusgroup~="menu"]') ?? null;
+
+		if (pdfBtn && pdfMenu && pdfMenuGroup) {
+			let enterOnOpen = false;
+			let pointerOpen = false;
+			const menuItems = () =>
+				Array.from(pdfMenuGroup.querySelectorAll<HTMLButtonElement>("button:not(:disabled)"));
+
+			const isMenuOpen = () => {
+				try {
+					return pdfMenu.matches(":popover-open");
+				} catch {
+					return pdfMenu.classList.contains(":popover-open");
+				}
+			};
+
+			const positionFallback = () => {
+				if (CSS.supports("position-area: block-end")) return;
+				const rect = pdfBtn.getBoundingClientRect();
+				const menuRect = pdfMenu.getBoundingClientRect();
+				const top = Math.min(rect.bottom + 8, window.innerHeight - menuRect.height - 8);
+				const left = Math.max(8, Math.min(rect.right - menuRect.width, window.innerWidth - menuRect.width - 8));
+				pdfMenu.style.top = `${top}px`;
+				pdfMenu.style.left = `${left}px`;
+			};
+
+			const closeMenu = (restoreFocus = false) => {
+				if (isMenuOpen() && typeof pdfMenu.hidePopover === "function") {
+					pdfMenu.hidePopover();
+				}
+				if (restoreFocus) {
+					pdfBtn.focus({ preventScroll: true });
+				}
+			};
+
+			// Fallback when Invoker Commands (commandfor) are not natively supported
+			if (!("commandForElement" in HTMLButtonElement.prototype)) {
+				pdfBtn.addEventListener("click", () => {
+					if (typeof pdfMenu.togglePopover === "function") {
+						pdfMenu.togglePopover();
+					}
+				});
+			}
+
+			pdfBtn.addEventListener("pointerdown", () => {
+				pointerOpen = true;
+			});
+
+			pdfBtn.addEventListener("keydown", (e) => {
+				if (e.key === "Enter" || e.key === " ") {
+					pointerOpen = false;
+					enterOnOpen = true;
+				} else if (e.key === "ArrowDown") {
+					e.preventDefault();
+					pointerOpen = false;
+					if (isMenuOpen()) {
+						menuItems()[0]?.focus({ preventScroll: true });
+					} else {
+						enterOnOpen = true;
+						pdfBtn.click();
+					}
+				}
+			});
+
+			pdfMenu.addEventListener("toggle", () => {
+				const open = isMenuOpen();
+				pdfBtn.setAttribute("aria-expanded", String(open));
+				if (open) {
+					positionFallback();
+					if (enterOnOpen) {
+						enterOnOpen = false;
+						menuItems()[0]?.focus({ preventScroll: true });
+					} else if (pointerOpen) {
+						pointerOpen = false;
+					}
+				} else {
+					enterOnOpen = false;
+					pointerOpen = false;
+				}
+			});
+
+			// Focusgroup fallback for browsers without native focusgroup
+			if (!("focusGroup" in HTMLElement.prototype)) {
+				pdfMenuGroup.setAttribute("role", "menu");
+				menuItems().forEach((item) => item.setAttribute("role", "menuitem"));
+				pdfMenuGroup.addEventListener("keydown", (e) => {
+					if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) return;
+					const items = menuItems();
+					const current = items.indexOf(document.activeElement as HTMLButtonElement);
+					if (current < 0) return;
+					const next =
+						e.key === "Home"
+							? 0
+							: e.key === "End"
+								? items.length - 1
+								: (current + (e.key === "ArrowUp" ? -1 : 1) + items.length) % items.length;
+					e.preventDefault();
+					e.stopImmediatePropagation();
+					items[next]?.focus({ preventScroll: true });
+				}, true);
+			}
+
+			// Close on Tab or Escape inside menu
+			pdfMenuGroup.addEventListener("keydown", (e) => {
+				if (e.key === "Tab") {
+					closeMenu(false);
+				} else if (e.key === "Escape") {
+					e.preventDefault();
+					closeMenu(true);
+				}
+			});
+
+			// Download selected CV variant
+			menuItems().forEach((item) => {
+				item.addEventListener("click", () => {
+					const variant = item.dataset.cvVariant;
+					const suffix = variant === "compact" ? "-1p" : "";
+					const pdfUrl = `/cv-${currentLang}${suffix}.pdf`;
+					const link = document.createElement("a");
+					link.href = pdfUrl;
+					link.download = `CV_Javier_Fernandez_${currentLang.toUpperCase()}${suffix}.pdf`;
+					document.body.appendChild(link);
+					link.click();
+					document.body.removeChild(link);
+					closeMenu(false);
+				});
+			});
+		}
 
 		// --- Scroll Reveal Animations ---
 		const observerOptions = {

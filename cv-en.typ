@@ -43,11 +43,11 @@
   align(left)[
     #text(size: 26pt, weight: "bold", tracking: 0.5pt, font: "Outfit")[Javier Fernández Bellot] \
     #v(3pt)
-    #text(fill: text-muted, size: 11pt)[Valencia, Spain • 25 years old]
+    #text(fill: text-muted, size: 11pt)[Valencia, Spain • 26 years old]
   ],
   align(right + horizon)[
-    #link("https://www.linkedin.com/in/javier-fern%C3%A1ndez-bellot-455269291/")[LinkedIn] \\\ 
-    #link("https://github.com/yaxfer1")[GitHub] \\\ 
+    #link("https://www.linkedin.com/in/javier-fern%C3%A1ndez-bellot-455269291/")[LinkedIn] \
+    #link("https://github.com/yaxfer1")[GitHub] \
     #link("mailto:javierfernandezbellot@gmail.com")[Email]
   ],
   align(right + horizon)[
@@ -71,7 +71,7 @@ I am a Computer Engineer and Business Administration graduate. I currently work 
 
 
 #set text(size: 10pt, fill: rgb("#334155"))
-I'm passionate about high-impact projects, space exploration, and automation. I integrate AI daily to work smarter, but I actively study and improve my programming skills, as I don't believe we are anywhere near being replaced by it yet. My goal is to surround myself with brilliant people to solve hard problems, and I am completely open to relocating anywhere in Europe or the US (having already lived in Belgium and Lithuania) to join a project that matters.
+I'm passionate about high-impact projects, space exploration, and automation. I integrate AI daily to work and ship faster, while actively deepening my software engineering and architecture fundamentals to solve problems that require real technical judgment. My goal is to surround myself with brilliant people to solve hard problems, and I am completely open to relocating anywhere in Europe or the US (having already lived in Belgium and Lithuania) to join a project that matters.
 
 
 = Work Experience
@@ -82,7 +82,7 @@ I'm passionate about high-impact projects, space exploration, and automation. I 
   [
     
     == Full-Stack Developer
-    *Zigor* — #text(fill: text-muted, size: 9pt)[Valencia, España]
+    *Nextpower (formerly Zigor)* — #text(fill: text-muted, size: 9pt)[Valencia, Spain]
   
   ],
   align(right)[
@@ -94,7 +94,7 @@ I'm passionate about high-impact projects, space exploration, and automation. I 
 Software development for the renewable energy sector: HMI interfaces for high-power solar inverters on embedded Linux platforms (SoM), and internal web applications for company process digitalization. I work with Python, Vue, Astro, Flask, SQL, Docker, and industrial protocols (Modbus, CAN, SCADA).
 #list(
   [Designed and built from scratch an internal web app (Astro + PostgreSQL + Vue) for inventory management and lab scheduling that significantly improved team productivity],
-  [Built REST APIs with Flask under external client requirements with extensive behavior specification lists],
+  [Built REST APIs with Flask meeting strict technical specifications from external clients],
   [Designed an automated internationalization (i18n) pipeline to manage translations seamlessly],
   [Managed the full lifecycle: from requirements to deployment with Docker on self-hosted servers and SoMs]
 )
@@ -106,7 +106,7 @@ Software development for the renewable energy sector: HMI interfaces for high-po
   [
     
     == R&D Technical Consultant
-    *Leyton* — #text(fill: text-muted, size: 9pt)[Valencia, España]
+    *Leyton* — #text(fill: text-muted, size: 9pt)[Valencia, Spain]
   
   ],
   align(right)[
@@ -115,7 +115,7 @@ Software development for the renewable energy sector: HMI interfaces for high-po
 )
 #v(4pt)
 #set text(size: 10pt, fill: rgb("#334155"))
-Advised companies on obtaining public and private funding for R&D and innovation projects. Wrote complete technical reports for innovation projects across various sectors. I left this role to return to positions more focused on software development and engineering.
+Advised companies on obtaining public and private funding for R&D and innovation projects. Authored technical documentation for innovation projects across multiple industries.
 
 
 
@@ -125,7 +125,7 @@ Advised companies on obtaining public and private funding for R&D and innovation
   [
     
     == Erasmus Correspondent in Flanders
-    *Erasmus en Flandes* — #text(fill: text-muted, size: 9pt)[Gante, Bélgica]
+    *Erasmus en Flandes* — #text(fill: text-muted, size: 9pt)[Ghent, Belgium]
   
   ],
   align(right)[
@@ -146,7 +146,7 @@ Editor at the 'Erasmus in Flanders' blog, creating content to promote tourism an
   [
     
     == Double Bachelor's Degree in Computer Engineering and Business Administration
-    *Universitat Politècnica de València* — #text(fill: text-muted, size: 9pt)[Valencia, España]
+    *Universitat Politècnica de València* — #text(fill: text-muted, size: 9pt)[Valencia, Spain]
   
   ],
   align(right)[
@@ -165,7 +165,7 @@ Thesis: Full-stack application (React + Python + SQL) for news generation and ed
   [
     
     == Erasmus — Computer Engineering
-    *Vilniaus Gedimino Technikos Universitetas* — #text(fill: text-muted, size: 9pt)[Vilnius, Lituania]
+    *Vilniaus Gedimino Technikos Universitetas* — #text(fill: text-muted, size: 9pt)[Vilnius, Lithuania]
   
   ],
   align(right)[
@@ -182,7 +182,7 @@ Thesis: Full-stack application (React + Python + SQL) for news generation and ed
   [
     
     == Erasmus — Business Administration
-    *Universiteit Gent (Ghent University)* — #text(fill: text-muted, size: 9pt)[Gante, Bélgica]
+    *Universiteit Gent (Ghent University)* — #text(fill: text-muted, size: 9pt)[Ghent, Belgium]
   
   ],
   align(right)[
@@ -199,7 +199,7 @@ Thesis: Full-stack application (React + Python + SQL) for news generation and ed
   [
     
     == High School Diploma in Science and Economics
-    *Colegio Sagrado Corazón Hermanos Maristas* — #text(fill: text-muted, size: 9pt)[Valencia, España]
+    *Colegio Sagrado Corazón Hermanos Maristas* — #text(fill: text-muted, size: 9pt)[Valencia, Spain]
   
   ],
   align(right)[
@@ -218,16 +218,16 @@ Thesis: Full-stack application (React + Python + SQL) for news generation and ed
 *Frontend:* Vue • React • Astro • Tailwind CSS
 
 
-*Backend & Infrastructure:* Flask • REST APIs • PostgreSQL • SQLite • Docker • Linux • Git • CI/CD
+*Backend & Infrastructure:* Flask • REST APIs • PostgreSQL • Supabase • SQLite • Docker • Linux • Git • CI/CD
 
 
-*Protocols & Embedded:* Modbus • CAN • SCADA • Sistemas embebidos Linux (SoM)
+*Protocols & Embedded:* Modbus • CAN • SCADA • Embedded Linux (SoM)
 
 
-*AI & Data:* LangChain • RAG • NLP • LLMs / Prompt Engineering
+*AI & Data:* MCP • LangChain • RAG • NLP • LLMs / Prompt Engineering
 
 
-*Soft Skills:* Liderazgo • Autonomía • Resolución de problemas • Comunicación • Trabajo en equipo • Scrum / Agile
+*Soft Skills:* Leadership • Ownership • Problem Solving • Communication • Teamwork • Scrum / Agile
 
 
 
@@ -238,17 +238,17 @@ Thesis: Full-stack application (React + Python + SQL) for news generation and ed
   columns: (1fr, auto),
   [
     
-    == GPT News Editor
-    #text(size: 9pt, fill: text-muted)[React · Python · SQL · LangChain · GPT / OpenAI]
+    == Pomolevel #text(fill: primary)[#link("https://www.pomolevel.com")[↗]]
+    #text(size: 9pt, fill: text-muted)[Astro · React · TypeScript · Tailwind CSS · Supabase · MCP · PWA]
   
   ],
   align(right)[
-    #text(fill: text-muted, weight: "bold", size: 9pt)[2024]
+    #text(fill: text-muted, weight: "bold", size: 9pt)[2026]
   ]
 )
 #v(4pt)
 #set text(size: 10pt, fill: rgb("#334155"))
-Full-stack application built as my Bachelor's Thesis: a GPT-powered news editor with RAG architecture and LangChain agents. Users can generate, edit, and refine articles through a Human-in-the-Loop workflow. My first real end-to-end development experience, far beyond academic exercises.
+Minimalist, gamified Pomodoro timer deployed in production as an offline-first PWA with cloud sync (Supabase + Google OAuth) and task management. Includes a remote OAuth-authenticated MCP server with PostgreSQL RLS so AI assistants (Claude, Cursor) can securely read and organize tasks.
 
 
 
@@ -256,7 +256,7 @@ Full-stack application built as my Bachelor's Thesis: a GPT-powered news editor 
   columns: (1fr, auto),
   [
     
-    == Portfolio Web #text(fill: primary)[#link("https://github.com/yaxfer1/portfolio")[↗]]
+    == Portfolio Web #text(fill: primary)[#link("https://github.com/yaxfer1/Portfolio")[↗]]
     #text(size: 9pt, fill: text-muted)[Astro · TypeScript · Tailwind CSS · Typst]
   
   ],
@@ -274,17 +274,17 @@ My personal website and live CV, built with Astro with automatic PDF export via 
   columns: (1fr, auto),
   [
     
-    == Zigor Internal Tools
-    #text(size: 9pt, fill: text-muted)[Astro · Vue · PostgreSQL · Python · Docker · Modbus]
+    == GPT News Editor
+    #text(size: 9pt, fill: text-muted)[React · Python · SQL · LangChain · GPT / OpenAI]
   
   ],
   align(right)[
-    #text(fill: text-muted, weight: "bold", size: 9pt)[2025]
+    #text(fill: text-muted, weight: "bold", size: 9pt)[2024]
   ]
 )
 #v(4pt)
 #set text(size: 10pt, fill: rgb("#334155"))
-Internal web application I designed and developed on my own initiative to organize lab inventory and team scheduling. I learned Astro and PostgreSQL from scratch, integrated Vue components, user management, Modbus connectivity, and full deployment with Docker on self-hosted servers. It had a real, direct impact on my colleagues' productivity.
+Full-stack application built as my Bachelor's Thesis: a GPT-powered news editor with RAG architecture and LangChain agents. Users can generate, edit, and refine articles through a Human-in-the-Loop workflow.
 
 
 = Volunteering & Activities
@@ -295,7 +295,7 @@ Internal web application I designed and developed on my own initiative to organi
   [
     
     == Youth Leader and Leisure & Recreation Instructor
-    *OJE — Organización Juvenil Española* — #text(fill: text-muted, size: 9pt)[Valencia, España]
+    *OJE — Organización Juvenil Española* — #text(fill: text-muted, size: 9pt)[Valencia, Spain]
   
   ],
   align(right)[
@@ -317,7 +317,7 @@ Artificial Intelligence & LLMs • Space Exploration • Process Automation • 
 #grid(
   columns: (1fr, 1fr, 1fr),
   [ *Spanish*: Native ],
-  [ *English*: C1 — Advanced _(C1)_ ],
+  [ *English*: C1 — Advanced ],
   [ *Valencian / Catalan*: Native ]
 )
 

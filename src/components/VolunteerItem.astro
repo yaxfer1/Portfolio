@@ -34,7 +34,13 @@ const lineClass = isLast
                 volunteer.location && (
                     <span class="text-muted-foreground text-sm font-normal">
                         {" "}
-                        — {volunteer.location}
+                        —{" "}
+                        <span
+                            data-i18n-es={volunteer.location.es}
+                            data-i18n-en={volunteer.location.en}
+                        >
+                            {volunteer.location.es}
+                        </span>
                     </span>
                 )
             }

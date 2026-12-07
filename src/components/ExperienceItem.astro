@@ -28,7 +28,19 @@ const lineClass = isLast
         >
             {experience.role.es}
         </h3>
-        <p class="text-lg font-medium opacity-80">{experience.company}</p>
+        {
+            typeof experience.company === "string" ? (
+                <p class="text-lg font-medium opacity-80">{experience.company}</p>
+            ) : (
+                <p
+                    class="text-lg font-medium opacity-80"
+                    data-i18n-es={experience.company.es}
+                    data-i18n-en={experience.company.en}
+                >
+                    {experience.company.es}
+                </p>
+            )
+        }
         <p
             class="text-muted-foreground leading-relaxed"
             data-i18n-es={experience.description.es}

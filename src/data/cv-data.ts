@@ -32,11 +32,13 @@ export interface Text {
 export interface Experience {
     date: Bilingual;
     role: Bilingual;
-    company: string;
-    location?: string;
+    company: string | Bilingual;
+    location?: Bilingual;
     description: Bilingual;
     /** Optional bullet highlights */
     highlights?: Bilingual[];
+    /** Include in 1-page PDF (defaults to true) */
+    inPdf?: boolean;
 }
 
 // ── Education ────────────────────────
@@ -45,10 +47,12 @@ export interface Education {
     date: Bilingual;
     degree: Bilingual;
     institution: string;
-    location?: string;
+    location?: Bilingual;
     description?: Bilingual;
     /** e.g. GPA, honours, specialisation */
     notes?: Bilingual;
+    /** Include in 1-page PDF (defaults to true) */
+    inPdf?: boolean;
 }
 
 // ── Skills ────────────────────────────
@@ -56,7 +60,9 @@ export interface Education {
 
 export interface SkillGroup {
     category: Bilingual;
-    items: string[];           // skill names (language-agnostic labels)
+    items: (string | Bilingual)[]; // skill names (string or bilingual)
+    /** Include in 1-page PDF (defaults to true) */
+    inPdf?: boolean;
 }
 
 // ── Certifications / Courses ─────────
@@ -77,6 +83,8 @@ export interface Project {
     url?: string;
     description: Bilingual;
     tech?: string[];           // list of technologies used
+    /** Include in 1-page PDF (defaults to true) */
+    inPdf?: boolean;
 }
 
 // ── Volunteer / Extracurricular ───────
@@ -85,8 +93,12 @@ export interface Volunteer {
     date: Bilingual;
     role: Bilingual;
     organization: string;
-    location?: string;
+    location?: Bilingual;
     description?: Bilingual;
+    /** Compact one-line summary for 1-page PDF */
+    pdfSummary?: Bilingual;
+    /** Include in 1-page PDF (defaults to true) */
+    inPdf?: boolean;
 }
 
 // ── Achievements / Awards ────────────
@@ -149,8 +161,8 @@ export const profile: ProfileData = {
     shortName: "Javier Fernández Bellot",
     tagline: { es: "Ingeniero Informático & ADE", en: "Computer Engineer & BBA" },
     location: {
-        es: "Valencia, España • 25 años",
-        en: "Valencia, Spain • 25 years old",
+        es: "Valencia, España • 26 años",
+        en: "Valencia, Spain • 26 years old",
     },
     photo: "/src/assets/photo.webp",
     links: [
@@ -183,8 +195,8 @@ export const texts: Text[] = [
     },
     {
         text: {
-            es: "Me apasionan los proyectos de impacto, la exploración espacial y la automatización. Integro la IA en mi día a día para trabajar de forma inteligente, pero sigo estudiando y mejorando mi programación activamente, ya que no creo que estemos cerca del momento en que nos pueda sustituir. Mi objetivo es rodearme de gente brillante para resolver problemas difíciles, y estoy totalmente abierto a trasladarme a cualquier lugar de Europa o Estados Unidos (ya he vivido y trabajado en Bélgica y Lituania) para unirme a un proyecto que importe.",
-            en: "I'm passionate about high-impact projects, space exploration, and automation. I integrate AI daily to work smarter, but I actively study and improve my programming skills, as I don't believe we are anywhere near being replaced by it yet. My goal is to surround myself with brilliant people to solve hard problems, and I am completely open to relocating anywhere in Europe or the US (having already lived in Belgium and Lithuania) to join a project that matters.",
+            es: "Me apasionan los proyectos de impacto, la exploración espacial y la automatización. Integro la IA en mi día a día para trabajar más rápido, pero sigo profundizando activamente en fundamentos y arquitectura de software para resolver problemas que requieren criterio técnico real. Mi objetivo es rodearme de gente brillante para resolver problemas difíciles, y estoy totalmente abierto a trasladarme a cualquier lugar de Europa o Estados Unidos (ya he vivido y trabajado en Bélgica y Lituania) para unirme a un proyecto que importe.",
+            en: "I'm passionate about high-impact projects, space exploration, and automation. I integrate AI daily to work and ship faster, while actively deepening my software engineering and architecture fundamentals to solve problems that require real technical judgment. My goal is to surround myself with brilliant people to solve hard problems, and I am completely open to relocating anywhere in Europe or the US (having already lived in Belgium and Lithuania) to join a project that matters.",
         },
     },
 ];
@@ -196,15 +208,18 @@ export const experiences: Experience[] = [
     {
         date: { es: "Abr 2025 - Presente", en: "Apr 2025 - Present" },
         role: { es: "Desarrollador Full-Stack", en: "Full-Stack Developer" },
-        company: "Zigor",
-        location: "Valencia, España",
+        company: {
+            es: "Nextpower (antes Zigor)",
+            en: "Nextpower (formerly Zigor)",
+        },
+        location: { es: "Valencia, España", en: "Valencia, Spain" },
         description: {
             es: "Desarrollo de software para el sector de energías renovables: interfaces HMI para inversores solares de alta potencia sobre plataformas embebidas Linux (SoM), y aplicaciones web internas para la digitalización de procesos de la compañía. Trabajo con Python, Vue, Astro, Flask, SQL, Docker y protocolos industriales (Modbus, CAN, SCADA).",
             en: "Software development for the renewable energy sector: HMI interfaces for high-power solar inverters on embedded Linux platforms (SoM), and internal web applications for company process digitalization. I work with Python, Vue, Astro, Flask, SQL, Docker, and industrial protocols (Modbus, CAN, SCADA).",
         },
         highlights: [
             { es: "Diseñé y desarrollé desde cero una aplicación web interna (Astro + PostgreSQL + Vue) para gestión de inventario y planificación del laboratorio que mejoró significativamente la productividad del equipo", en: "Designed and built from scratch an internal web app (Astro + PostgreSQL + Vue) for inventory management and lab scheduling that significantly improved team productivity" },
-            { es: "Desarrollé APIs REST con Flask bajo requisitos de empresas externas con extensas listas de especificaciones de comportamiento", en: "Built REST APIs with Flask under external client requirements with extensive behavior specification lists" },
+            { es: "Desarrollé APIs REST con Flask cumpliendo especificaciones técnicas estrictas de clientes externos", en: "Built REST APIs with Flask meeting strict technical specifications from external clients" },
             { es: "Diseñé un pipeline automatizado de internacionalización (i18n) para gestionar traducciones de forma transparente", en: "Designed an automated internationalization (i18n) pipeline to manage translations seamlessly" },
             { es: "Gestioné el ciclo de vida completo: desde requisitos hasta despliegue con Docker en servidores y SoMs propios", en: "Managed the full lifecycle: from requirements to deployment with Docker on self-hosted servers and SoMs" },
         ],
@@ -213,21 +228,22 @@ export const experiences: Experience[] = [
         date: { es: "Dic 2024 - Feb 2025", en: "Dec 2024 - Feb 2025" },
         role: { es: "Consultor Técnico de I+D", en: "R&D Technical Consultant" },
         company: "Leyton",
-        location: "Valencia, España",
+        location: { es: "Valencia, España", en: "Valencia, Spain" },
         description: {
-            es: "Asesoramiento a empresas para la obtención de financiación pública y privada en proyectos de I+D+i. Redacción completa de memorias técnicas para proyectos de innovación de diversos sectores. Dejé esta empresa para volver a roles más enfocados en desarrollo e ingeniería de software.",
-            en: "Advised companies on obtaining public and private funding for R&D and innovation projects. Wrote complete technical reports for innovation projects across various sectors. I left this role to return to positions more focused on software development and engineering.",
+            es: "Asesoramiento a empresas para la obtención de financiación pública y privada en proyectos de I+D+i. Redacción completa de memorias técnicas para proyectos de innovación de diversos sectores.",
+            en: "Advised companies on obtaining public and private funding for R&D and innovation projects. Authored technical documentation for innovation projects across multiple industries.",
         },
     },
     {
         date: { es: "Feb 2022 - Jun 2022", en: "Feb 2022 - Jun 2022" },
         role: { es: "Corresponsal Erasmus en Flandes", en: "Erasmus Correspondent in Flanders" },
         company: "Erasmus en Flandes",
-        location: "Gante, Bélgica",
+        location: { es: "Gante, Bélgica", en: "Ghent, Belgium" },
         description: {
             es: "Redactor en el blog «Erasmus en Flandes», creando contenido para promover el turismo y la vida estudiantil en la región de Flandes durante mi estancia Erasmus en Bélgica.",
             en: "Editor at the 'Erasmus in Flanders' blog, creating content to promote tourism and student life in the Flanders region during my Erasmus stay in Belgium.",
         },
+        inPdf: false,
     },
 ];
 
@@ -241,7 +257,7 @@ export const education: Education[] = [
             en: "Double Bachelor's Degree in Computer Engineering and Business Administration",
         },
         institution: "Universitat Politècnica de València",
-        location: "Valencia, España",
+        location: { es: "Valencia, España", en: "Valencia, Spain" },
         description: {
             es: "TFG: Aplicación full-stack (React + Python + SQL) para generación y edición de noticias con GPT, integrando RAG y agentes LangChain. Incluía plan de empresa y desarrollo tecnológico.",
             en: "Thesis: Full-stack application (React + Python + SQL) for news generation and editing with GPT, integrating RAG and LangChain agents. Included business plan and technological development.",
@@ -251,19 +267,20 @@ export const education: Education[] = [
         date: { es: "2021 - 2022", en: "2021 - 2022" },
         degree: { es: "Erasmus — Ingeniería Informática", en: "Erasmus — Computer Engineering" },
         institution: "Vilniaus Gedimino Technikos Universitetas",
-        location: "Vilnius, Lituania",
+        location: { es: "Vilnius, Lituania", en: "Vilnius, Lithuania" },
     },
     {
         date: { es: "2022", en: "2022" },
         degree: { es: "Erasmus — Administración de Empresas", en: "Erasmus — Business Administration" },
         institution: "Universiteit Gent (Ghent University)",
-        location: "Gante, Bélgica",
+        location: { es: "Gante, Bélgica", en: "Ghent, Belgium" },
     },
     {
         date: { es: "2016 - 2018", en: "2016 - 2018" },
         degree: { es: "Bachillerato en Ciencias y Economía", en: "High School Diploma in Science and Economics" },
         institution: "Colegio Sagrado Corazón Hermanos Maristas",
-        location: "Valencia, España",
+        location: { es: "Valencia, España", en: "Valencia, Spain" },
+        inPdf: false,
     },
 ];
 
@@ -280,19 +297,27 @@ export const skills: SkillGroup[] = [
     },
     {
         category: { es: "Backend & Infraestructura", en: "Backend & Infrastructure" },
-        items: ["Flask", "REST APIs", "PostgreSQL", "SQLite", "Docker", "Linux", "Git", "CI/CD"],
+        items: ["Flask", "REST APIs", "PostgreSQL", "Supabase", "SQLite", "Docker", "Linux", "Git", "CI/CD"],
     },
     {
         category: { es: "Protocolos & Embebidos", en: "Protocols & Embedded" },
-        items: ["Modbus", "CAN", "SCADA", "Sistemas embebidos Linux (SoM)"],
+        items: ["Modbus", "CAN", "SCADA", "Embedded Linux (SoM)"],
     },
     {
         category: { es: "IA & Datos", en: "AI & Data" },
-        items: ["LangChain", "RAG", "NLP", "LLMs / Prompt Engineering"],
+        items: ["MCP", "LangChain", "RAG", "NLP", "LLMs / Prompt Engineering"],
     },
     {
         category: { es: "Habilidades Transversales", en: "Soft Skills" },
-        items: ["Liderazgo", "Autonomía", "Resolución de problemas", "Comunicación", "Trabajo en equipo", "Scrum / Agile"],
+        items: [
+            { es: "Liderazgo", en: "Leadership" },
+            { es: "Autonomía", en: "Ownership" },
+            { es: "Resolución de problemas", en: "Problem Solving" },
+            { es: "Comunicación", en: "Communication" },
+            { es: "Trabajo en equipo", en: "Teamwork" },
+            "Scrum / Agile",
+        ],
+        inPdf: false,
     },
 ];
 
@@ -305,18 +330,19 @@ export const certifications: Certification[] = [];
 
 export const projects: Project[] = [
     {
-        name: "GPT News Editor",
-        date: { es: "2024", en: "2024" },
+        name: "Pomolevel",
+        date: { es: "2026", en: "2026" },
+        url: "https://www.pomolevel.com",
         description: {
-            es: "Aplicación full-stack desarrollada como TFG: un editor de noticias potenciado por GPT con arquitectura RAG y agentes LangChain. El usuario puede generar, editar y refinar artículos con un flujo Human-in-the-Loop. Mi primera experiencia real con desarrollo end-to-end, mucho más allá de los ejercicios académicos.",
-            en: "Full-stack application built as my Bachelor's Thesis: a GPT-powered news editor with RAG architecture and LangChain agents. Users can generate, edit, and refine articles through a Human-in-the-Loop workflow. My first real end-to-end development experience, far beyond academic exercises.",
+            es: "Temporizador Pomodoro minimalista y gamificado desplegado en producción como PWA offline-first con sincronización en la nube (Supabase + Google OAuth) y gestión de tareas. Incluye un servidor MCP remoto con autenticación OAuth y seguridad RLS para que asistentes de IA (Claude, Cursor) puedan leer y organizar tareas de forma segura.",
+            en: "Minimalist, gamified Pomodoro timer deployed in production as an offline-first PWA with cloud sync (Supabase + Google OAuth) and task management. Includes a remote OAuth-authenticated MCP server with PostgreSQL RLS so AI assistants (Claude, Cursor) can securely read and organize tasks.",
         },
-        tech: ["React", "Python", "SQL", "LangChain", "GPT / OpenAI"],
+        tech: ["Astro", "React", "TypeScript", "Tailwind CSS", "Supabase", "MCP", "PWA"],
     },
     {
         name: "Portfolio Web",
         date: { es: "2026", en: "2026" },
-        url: "https://github.com/yaxfer1/portfolio",
+        url: "https://github.com/yaxfer1/Portfolio",
         description: {
             es: "Mi web personal y CV en vivo, construida con Astro y con exportación automática a PDF mediante Typst. Diseñada para poder actualizar mi CV rápidamente, con internacionalización (ES/EN), modo oscuro y un diseño minimalista que refleja mi estilo.",
             en: "My personal website and live CV, built with Astro with automatic PDF export via Typst. Designed so I can update my CV quickly, with internationalization (ES/EN), dark mode, and a minimalist design that reflects my style.",
@@ -324,13 +350,13 @@ export const projects: Project[] = [
         tech: ["Astro", "TypeScript", "Tailwind CSS", "Typst"],
     },
     {
-        name: "Zigor Internal Tools",
-        date: { es: "2025", en: "2025" },
+        name: "GPT News Editor",
+        date: { es: "2024", en: "2024" },
         description: {
-            es: "Aplicación web interna que diseñé y desarrollé por iniciativa propia para organizar el inventario del laboratorio y la planificación del equipo. Aprendí Astro y PostgreSQL desde cero, integré componentes Vue, gestión de usuarios, conexión Modbus y despliegue completo con Docker en servidores propios. Tuvo un impacto real y directo en la productividad de mis compañeros.",
-            en: "Internal web application I designed and developed on my own initiative to organize lab inventory and team scheduling. I learned Astro and PostgreSQL from scratch, integrated Vue components, user management, Modbus connectivity, and full deployment with Docker on self-hosted servers. It had a real, direct impact on my colleagues' productivity.",
+            es: "Aplicación full-stack desarrollada como TFG: un editor de noticias potenciado por GPT con arquitectura RAG y agentes LangChain. El usuario puede generar, editar y refinar artículos con un flujo Human-in-the-Loop.",
+            en: "Full-stack application built as my Bachelor's Thesis: a GPT-powered news editor with RAG architecture and LangChain agents. Users can generate, edit, and refine articles through a Human-in-the-Loop workflow.",
         },
-        tech: ["Astro", "Vue", "PostgreSQL", "Python", "Docker", "Modbus"],
+        tech: ["React", "Python", "SQL", "LangChain", "GPT / OpenAI"],
     },
 ];
 
@@ -341,10 +367,14 @@ export const volunteer: Volunteer[] = [
         date: { es: "2018 - Presente", en: "2018 - Present" },
         role: { es: "Dirigente y Monitor de Ocio y Tiempo Libre", en: "Youth Leader and Leisure & Recreation Instructor" },
         organization: "OJE — Organización Juvenil Española",
-        location: "Valencia, España",
+        location: { es: "Valencia, España", en: "Valencia, Spain" },
         description: {
             es: "Organización y supervisión de actividades educativas y recreativas para jóvenes: campamentos de verano, deportes al aire libre (rappel, senderismo), proyectos grupales y talleres. He guiado a participantes en el desarrollo de habilidades de trabajo en equipo, liderazgo y resolución de problemas, siempre garantizando un entorno seguro y motivador.",
             en: "Organized and supervised educational and recreational activities for young people: summer camps, outdoor sports (rappelling, hiking), group projects, and workshops. I've guided participants in developing teamwork, leadership, and problem-solving skills while ensuring a safe and engaging environment.",
+        },
+        pdfSummary: {
+            es: "Organización y liderazgo de campamentos, actividades al aire libre y talleres educativos para grupos de jóvenes.",
+            en: "Organizing and leading summer camps, outdoor activities, and educational workshops for youth groups.",
         },
     },
 ];

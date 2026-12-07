@@ -17,10 +17,20 @@ const { group } = Astro.props;
         {group.category.es}
     </h3>
     <div class="flex flex-wrap gap-2">
-        {group.items.map((skill) => (
-            <div class="px-4 py-2 rounded-xl bg-card border border-border text-sm font-medium hover:scale-105 active:scale-95 transition-all text-muted-foreground cursor-default flex items-center gap-2">
-                {skill}
-            </div>
-        ))}
+        {group.items.map((skill) =>
+            typeof skill === "string" ? (
+                <div class="px-4 py-2 rounded-xl bg-card border border-border text-sm font-medium hover:scale-105 active:scale-95 transition-all text-muted-foreground cursor-default flex items-center gap-2">
+                    {skill}
+                </div>
+            ) : (
+                <div
+                    class="px-4 py-2 rounded-xl bg-card border border-border text-sm font-medium hover:scale-105 active:scale-95 transition-all text-muted-foreground cursor-default flex items-center gap-2"
+                    data-i18n-es={skill.es}
+                    data-i18n-en={skill.en}
+                >
+                    {skill.es}
+                </div>
+            )
+        )}
     </div>
 </div>
